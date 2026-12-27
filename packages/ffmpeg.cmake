@@ -24,6 +24,7 @@ ExternalProject_Add(ffmpeg
         --disable-avdevice
         --enable-avfilter
         --enable-small
+        --enable-d3d11va
 
         # ★★★ 必须补：mpv 硬依赖，缺了 meson 检测不过 ★★★
         --enable-swscale
