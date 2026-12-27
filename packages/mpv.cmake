@@ -14,7 +14,7 @@ ExternalProject_Add(mpv
         --cross-file=${MESON_CROSS}
         --default-library=shared
         --prefer-static
-        -Ddebug=true
+        -Ddebug=false
         -Db_ndebug=true
         -Doptimization=3
         -Db_lto=true
@@ -45,7 +45,9 @@ ExternalProject_Add(mpv
         -Dlibcurl=disable
         -Dd3d11=enabled
         -Dd3d-hwaccel=enabled
-        -Dwasapi=enabled
+        -Dwasapi=enableded
+        -Dlibass=disabled
+        -Diconv=disabled
         -Dc_args='-Wno-error=int-conversion'
     BUILD_COMMAND ${EXEC} LTO_JOB=1 PDB=1 ninja -C <BINARY_DIR>
     INSTALL_COMMAND ""
