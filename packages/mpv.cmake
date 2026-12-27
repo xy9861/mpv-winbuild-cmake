@@ -21,6 +21,7 @@ ExternalProject_Add(mpv
         -Db_lto=true
         ${mpv_lto_mode}
         -Dlibmpv=true
+        -Dcplayer=true
         -Dpdf-build=disabled
         -Dlua=disabled
         -Djavascript=disabled
