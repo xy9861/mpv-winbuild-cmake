@@ -4,6 +4,7 @@ ExternalProject_Add(mpv
         libplacebo
         shaderc
         spirv-cross
+        libass
     GIT_REPOSITORY https://github.com/mpv-player/mpv.git
     SOURCE_DIR ${SOURCE_LOCATION}
     GIT_CLONE_FLAGS "--filter=tree:0"
