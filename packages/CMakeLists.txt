@@ -15,6 +15,7 @@ list(APPEND ep
     lame
     ogg
     vorbis
+    mujs
     opus-dnn
     opus
     speex
