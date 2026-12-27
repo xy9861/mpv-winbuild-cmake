@@ -23,7 +23,6 @@ ExternalProject_Add(ffmpeg
         --disable-network
         --disable-avdevice
         --disable-avfilter
-        --disable-postproc
         --enable-small
 
         # 2) 视频解码：H.264 / HEVC / VP9（GTX 1060 NVDEC 全部支持硬解）
