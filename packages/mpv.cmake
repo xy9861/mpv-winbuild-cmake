@@ -38,12 +38,14 @@ ExternalProject_Add(mpv
         -Dsixel=disable
         -Dcplayer=false
         -Dgpl=false
-        -Dshaderc=enabled            # d3d11 的硬性依赖[reference:4]
-        -Dspirv-cross=enabled 
+        -Dshaderc=enabled
         # 关键：显式禁用 GL 和 ANGLE，替代被移除的 ${mpv_gl}
         -Dgl=disabled
         -Degl-angle=disabled
         -Dlibcurl=disable
+        -Dd3d11=enabled
+        -Dd3d-hwaccel=enabled
+        -Dwasapi=enabled
         -Dc_args='-Wno-error=int-conversion'
     BUILD_COMMAND ${EXEC} LTO_JOB=1 PDB=1 ninja -C <BINARY_DIR>
     INSTALL_COMMAND ""
