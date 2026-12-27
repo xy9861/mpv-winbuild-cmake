@@ -119,10 +119,10 @@ jobs:
           mkdir -p release_$BIT
           rm -rf build_$BIT/mpv-debug*; ninja -C build_$BIT mpv-packaging; mv build_$BIT/mpv*.7z release_$BIT
 
-      - name: Copying ffmpeg
-        run: |
-          hash=$(git -C src_packages/ffmpeg rev-parse --short HEAD)
-          7z a -m0=lzma2 -mx=9 -ms=on release_$BIT/ffmpeg-${{ env.arch }}${{ env.x86_64_level }}-git-$hash.7z ./build_$BIT/install/mingw/bin/ffmpeg.exe
+      #- name: Copying ffmpeg
+       # run: |
+       #   hash=$(git -C src_packages/ffmpeg rev-parse --short HEAD)
+       #   7z a -m0=lzma2 -mx=9 -ms=on release_$BIT/ffmpeg-${{ env.arch }}${{ env.x86_64_level }}-git-$hash.7z ./build_$BIT/install/mingw/bin/ffmpeg.exe
 
       - name: Collecting logs
         if: always()
