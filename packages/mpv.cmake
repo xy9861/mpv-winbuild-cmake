@@ -37,7 +37,6 @@ ExternalProject_Add(mpv
         -Dvapoursynth=disabled
         -Dsubrandr=disabled
         -Dsixel=disabled
-        -Dcplayer=false
         -Dgpl=false
         -Dshaderc=enabled
         # 关键：显式禁用 GL 和 ANGLE，替代被移除的 ${mpv_gl}
