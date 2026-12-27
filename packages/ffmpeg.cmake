@@ -22,7 +22,7 @@ ExternalProject_Add(ffmpeg
         --disable-debug
         --disable-network
         --disable-avdevice
-        --disable-avfilter
+        --enable-avfilter
         --enable-small
 
         # ★★★ 必须补：mpv 硬依赖，缺了 meson 检测不过 ★★★
