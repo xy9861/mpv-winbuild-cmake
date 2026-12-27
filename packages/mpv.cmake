@@ -45,7 +45,7 @@ ExternalProject_Add(mpv
         -Dlibcurl=disabled
         -Dd3d11=enabled
         -Dd3d-hwaccel=enabled
-        -Dwasapi=enableded
+        -Dwasapi=enabled
         -Dlibass=disabled
         -Diconv=disabled
         -Dc_args='-Wno-error=int-conversion'
