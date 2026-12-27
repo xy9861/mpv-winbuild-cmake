@@ -1,30 +1,9 @@
 ExternalProject_Add(mpv
     DEPENDS
-        angle-headers
         ffmpeg
-        fribidi
-        lcms2
-        libarchive
-        libass
-        libdvdnav
-        libdvdread
-        libiconv
-        libjpeg
-        libpng
-        luajit
-        rubberband
-        uchardet
-        openal-soft
-        mujs
-        vulkan
-        shaderc
         libplacebo
+        shaderc
         spirv-cross
-        vapoursynth
-        libsdl2
-        subrandr
-        libsixel
-        curl
     GIT_REPOSITORY https://github.com/mpv-player/mpv.git
     SOURCE_DIR ${SOURCE_LOCATION}
     GIT_CLONE_FLAGS "--filter=tree:0"
