@@ -20,24 +20,30 @@ ExternalProject_Add(mpv
         -Db_lto=true
         ${mpv_lto_mode}
         -Dlibmpv=true
-        -Dpdf-build=enabled
-        -Dlua=enabled
-        -Djavascript=enabled
-        -Dsdl2-gamepad=enabled
-        -Dlibarchive=enabled
-        -Dlibbluray=enabled
-        -Ddvdnav=enabled
-        -Duchardet=enabled
-        -Drubberband=enabled
-        -Dlcms2=enabled
-        -Dopenal=enabled
+        -Dpdf-build=disable
+        -Dlua=disable
+        -Djavascript=disable
+        -Dsdl2-gamepad=disable
+        -Dlibarchive=disable
+        -Dlibbluray=disable
+        -Ddvdnav=disable
+        -Duchardet=disable
+        -Drubberband=disable
+        -Dlcms2=disable
+        -Dopenal=disable
         -Dspirv-cross=enabled
-        -Dvulkan=enabled
-        -Dvapoursynth=enabled
-        -Dsubrandr=enabled
-        -Dsixel=enabled
-        ${mpv_gl}
-        -Dlibcurl=enabled
+        -Dvulkan=disable
+        -Dvapoursynth=disable
+        -Dsubrandr=disable
+        -Dsixel=disable
+        -Dcplayer=false
+        -Dgpl=false
+        -Dshaderc=enabled            # d3d11 的硬性依赖[reference:4]
+        -Dspirv-cross=enabled 
+        # 关键：显式禁用 GL 和 ANGLE，替代被移除的 ${mpv_gl}
+        -Dgl=disabled
+        -Degl-angle=disabled
+        -Dlibcurl=disable
         -Dc_args='-Wno-error=int-conversion'
     BUILD_COMMAND ${EXEC} LTO_JOB=1 PDB=1 ninja -C <BINARY_DIR>
     INSTALL_COMMAND ""
