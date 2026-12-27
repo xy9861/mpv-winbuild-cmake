@@ -46,7 +46,6 @@ ExternalProject_Add(mpv
         -Dd3d11=enabled
         -Dd3d-hwaccel=enabled
         -Dwasapi=enabled
-        -Dlibass=disabled
         -Diconv=disabled
         -Dc_args='-Wno-error=int-conversion'
     BUILD_COMMAND ${EXEC} LTO_JOB=1 PDB=1 ninja -C <BINARY_DIR>
