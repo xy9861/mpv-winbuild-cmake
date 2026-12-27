@@ -25,24 +25,28 @@ ExternalProject_Add(ffmpeg
         --disable-avfilter
         --enable-small
 
-        # 2) 视频解码：H.264 / HEVC / VP9（GTX 1060 NVDEC 全部支持硬解）
-        --enable-decoder=h264,hevc,vp9
-        --enable-parser=h264,hevc,vp9
+        # ★★★ 必须补：mpv 硬依赖，缺了 meson 检测不过 ★★★
+        --enable-swscale
+        --enable-swresample
 
-        # 3) 音频解码：AAC / Opus / Vorbis / MP3
-        --enable-decoder=aac,opus,vorbis,mp3
-        --enable-parser=aac,opus,vorbis,mpegaudio
+        # 2) 视频解码
+        --enable-decoder=h264,hevc,vp9,vp8
+        --enable-parser=h264,hevc,vp9,vp8
 
-        # 4) D3D11VA 硬解（经 D3D11 Video API 调用 NVDEC）
+        # 3) 音频解码：补 ac3/flac（mkv 蓝光 remux 极常见）
+        --enable-decoder=aac,opus,vorbis,mp3,ac3,flac
+        --enable-parser=aac,opus,vorbis,mpegaudio,ac3,flac
+
+        # 4) D3D11VA 硬解
         --enable-hwaccel=h264_d3d11va,h264_d3d11va2,hevc_d3d11va,hevc_d3d11va2,vp9_d3d11va,vp9_d3d11va2
 
-        # 5) 容器：MP4/MOV/M4V、MKV/WebM（webm 是 matroska 子集）
+        # 5) 容器：保持与 VIDEO_EXTS 一致（见下方方案选择）
         --enable-demuxer=mov,matroska
 
-        # 6) 协议：只保留本地文件
+        # 6) 协议
         --enable-protocol=file
 
-        # 7) 码流适配：MP4 封装的 H.264/HEVC/AAC 常见转换
+        # 7) bsf：d3d11va 硬解必需（这个你已经对了）
         --enable-bsf=h264_mp4toannexb,hevc_mp4toannexb,aac_adtstoasc
 
         ${ffmpeg_lto}
